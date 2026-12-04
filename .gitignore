@@ -87,3 +87,9 @@ $RECYCLE.BIN/
 *.swo
 
 .agents
+
+# vercel
+.vercel
+
+# archived old UI
+/old-ui/

@@ -1,13 +1,30 @@
-interface StatusBadgeProps {
-  label?: string
+import { cn } from "@/lib/utils"
+
+interface StatusBadgeProps extends React.ComponentProps<"div"> {
+  label: string
+  live?: boolean
 }
 
-export function StatusBadge({ label = "System Offline" }: StatusBadgeProps) {
+export function StatusBadge({
+  label,
+  live = false,
+  className,
+  ...props
+}: StatusBadgeProps) {
   return (
-    <div className="inline-flex items-center gap-2 border-b border-white/20 pb-1.5 pt-1 text-[10.5px] font-mono tracking-[0.22em] text-white/70 uppercase">
-      <span className="relative flex h-1.5 w-1.5">
-        <span className="relative inline-flex h-1.5 w-1.5 bg-primary" />
-      </span>
+    <div
+      className={cn(
+        "inline-flex items-center gap-2 border-b border-border pt-1 pb-1.5 font-mono text-[10.5px] tracking-[0.22em] text-muted-foreground uppercase",
+        className
+      )}
+      {...props}
+    >
+      {live ? (
+        <span className="relative flex size-1.5">
+          <span className="absolute inline-flex size-full animate-ping-slow bg-primary" />
+          <span className="relative inline-flex size-1.5 bg-primary" />
+        </span>
+      ) : null}
       <span>{label}</span>
     </div>
   )
