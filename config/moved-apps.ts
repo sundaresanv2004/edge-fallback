@@ -3,7 +3,7 @@ export interface MovedApp {
   name: string
   /** New display name. */
   newName: string
-  /** New base URL. The visitor's original path is appended to it. */
+  /** New origin, e.g. `https://new.example.com`. The original path is appended. */
   newUrl: string
 }
 
@@ -19,14 +19,9 @@ export const movedApps: Record<string, MovedApp> = {
     newName: "Learning",
     newUrl: "https://learning.sundaresan.dev",
   },
-  // TODO: remove before launch — preview entry for /moved/old-test-app
-  "old-test-app": {
-    name: "Old Test App",
-    newName: "Test App",
-    newUrl: "https://example.com",
-  },
 }
 
 export function getMovedApp(slug: string): MovedApp | undefined {
-  return Object.hasOwn(movedApps, slug) ? movedApps[slug] : undefined
+  const key = slug.toLowerCase()
+  return Object.hasOwn(movedApps, key) ? movedApps[key] : undefined
 }

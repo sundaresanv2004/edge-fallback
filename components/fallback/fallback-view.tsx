@@ -26,7 +26,10 @@ export function FallbackView({ content, detail, actions }: FallbackViewProps) {
             delay={100}
             className="mb-10 flex flex-wrap items-center gap-4"
           >
-            <StatusBadge live={content.live} label={content.status} />
+            <StatusBadge
+              indicator={content.live ? "pulse" : "dot"}
+              label={content.status}
+            />
             {content.hint ? (
               <StatusBadge
                 label={content.hint.label}

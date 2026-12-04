@@ -64,3 +64,19 @@ export function getMovedContent(app: MovedApp): FallbackContent {
       "This address is no longer in use. Everything now lives at the new address below, so please update your bookmarks.",
   }
 }
+
+export const notFoundContent: FallbackContent = {
+  status: "Not found",
+  watermark: "404",
+  title: { lead: "Nothing", highlight: "lives here." },
+  description:
+    "This address doesn't match any of my apps. Check the link, or reach out if you think something should be here.",
+}
+
+export const errorContent: FallbackContent = {
+  status: "Error",
+  watermark: "ERROR",
+  title: { lead: "Something", highlight: "went wrong." },
+  description:
+    "An unexpected error stopped this page from loading. Try again, and if it keeps happening, let me know.",
+}

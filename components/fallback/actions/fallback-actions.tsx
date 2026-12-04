@@ -75,3 +75,23 @@ export function MovedActions({
     </>
   )
 }
+
+export function NotFoundActions() {
+  return (
+    <>
+      <LinkButton href="/">
+        Go home
+        <ArrowRightIcon data-icon="inline-end" className={nudgeRight} />
+      </LinkButton>
+      <LinkButton
+        href={siteConfig.links.contact}
+        external
+        variant="ghost"
+        className="text-muted-foreground"
+      >
+        <ArrowUpRightIcon data-icon="inline-start" className={nudgeUpRight} />
+        Get in touch
+      </LinkButton>
+    </>
+  )
+}

@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next"
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 import "./globals.css"
 import { SiteHeader } from "@/components/layout/site-header"
@@ -25,7 +27,6 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: siteConfig.title,
     description: siteConfig.description,
-    url: "/",
     images: [{ url: siteConfig.icon, width: 640, height: 640 }],
   },
   twitter: {
@@ -57,6 +58,8 @@ export default function RootLayout({
       <body>
         <SiteHeader />
         {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )

@@ -14,7 +14,7 @@ export async function generateMetadata({
 }: PageProps<"/moved/[app]/[[...path]]">): Promise<Metadata> {
   const { app } = await params
   const moved = getMovedApp(app)
-  if (!moved) return {}
+  if (!moved) notFound()
   return { title: `${moved.name} has moved to ${moved.newName}` }
 }
 

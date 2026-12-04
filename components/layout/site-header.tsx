@@ -16,7 +16,7 @@ export function SiteHeader() {
           alt={siteConfig.author.name}
           width={34}
           height={34}
-          priority
+          loading="eager"
           className="rounded-full transition-transform duration-500 group-hover:scale-110"
         />
         <span className="mt-0.5 font-mono text-[10px] leading-none font-medium tracking-widest text-muted-foreground uppercase transition-colors group-hover:text-foreground">

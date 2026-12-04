@@ -53,8 +53,5 @@ Run `typecheck`, `lint` and `build` before calling work done.
   markup — use `lib/mailto.ts`. Never take a redirect target from the request.
 - **SEO:** the site is intentionally not indexed (`robots.ts` disallows all,
   metadata sets `noindex`). Keep it that way.
-- **`old-ui/`** is the previous app, git-ignored and excluded from TypeScript,
-  ESLint, Prettier and Tailwind. Read it for reference when porting a feature;
-  never import from it.
 - **Docs:** when you finish a roadmap item or change the structure, update
   `docs/ROADMAP.md` and `docs/ARCHITECTURE.md` in the same change.

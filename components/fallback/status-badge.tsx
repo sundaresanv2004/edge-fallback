@@ -2,12 +2,13 @@ import { cn } from "@/lib/utils"
 
 interface StatusBadgeProps extends React.ComponentProps<"div"> {
   label: string
-  live?: boolean
+  /** Square marker before the label: none, static, or pulsing. */
+  indicator?: "none" | "dot" | "pulse"
 }
 
 export function StatusBadge({
   label,
-  live = false,
+  indicator = "none",
   className,
   ...props
 }: StatusBadgeProps) {
@@ -19,9 +20,11 @@ export function StatusBadge({
       )}
       {...props}
     >
-      {live ? (
+      {indicator !== "none" ? (
         <span className="relative flex size-1.5">
-          <span className="absolute inline-flex size-full animate-ping-slow bg-primary" />
+          {indicator === "pulse" ? (
+            <span className="absolute inline-flex size-full animate-ping-slow bg-primary" />
+          ) : null}
           <span className="relative inline-flex size-1.5 bg-primary" />
         </span>
       ) : null}

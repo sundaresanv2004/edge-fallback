@@ -21,7 +21,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[app]/[[...path]]">): Promise<Metadata> {
   const { app } = await params
-  if (!isValidAppSlug(app)) return {}
+  if (!isValidAppSlug(app)) notFound()
   return { title: `${formatAppName(app)} is sleeping` }
 }
 
@@ -34,7 +34,7 @@ export default async function SleepingPage({
 
   // A moved app hit through the sleeping URL: send it to the right page.
   if (getMovedApp(app)) {
-    redirect(`/moved/${app}${toUrlPath(path)}`)
+    redirect(`/moved/${app.toLowerCase()}${toUrlPath(path)}`)
   }
 
   const appName = formatAppName(app)
