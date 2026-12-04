@@ -1,21 +1,31 @@
-# Next.js template
+# Edge Fallback
 
-This is a Next.js template with shadcn/ui.
+A lightweight landing page for applications that are paused or have moved.
+Instead of a browser or server error, visitors see a clear message and a way
+to get in touch.
 
-## Adding components
+Built with Next.js, Tailwind CSS and shadcn/ui.
 
-To add components to your app, run the following command:
+## Getting started
 
 ```bash
-npx shadcn@latest add button
+npm install
+npm run dev
 ```
 
-This will place the ui components in the `components` directory.
+Open <http://localhost:3000>.
 
-## Using components
+## Scripts
 
-To use the components in your app, import them as follows:
+| Script              | Description                |
+| ------------------- | -------------------------- |
+| `npm run dev`       | Start the dev server       |
+| `npm run build`     | Production build           |
+| `npm run start`     | Serve the production build |
+| `npm run typecheck` | Type-check with `tsc`      |
+| `npm run lint`      | Lint with ESLint           |
+| `npm run format`    | Format with Prettier       |
 
-```tsx
-import { Button } from "@/components/ui/button";
-```
+## License
+
+MIT — see [`LICENSE`](LICENSE).
