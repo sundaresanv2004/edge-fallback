@@ -2,7 +2,6 @@ import { ArrowRightIcon, ArrowUpRightIcon, MailIcon } from "lucide-react"
 
 import { EmailButton } from "@/components/fallback/actions/email-button"
 import { LinkButton } from "@/components/fallback/actions/link-button"
-import type { MovedApp } from "@/config/moved-apps"
 import { siteConfig } from "@/config/site"
 import type { MailDraft } from "@/lib/mailto"
 
@@ -51,16 +50,16 @@ export function SleepingActions({ draft }: { draft: MailDraft }) {
 }
 
 export function MovedActions({
-  app,
+  newName,
   destination,
 }: {
-  app: MovedApp
+  newName: string
   destination: string
 }) {
   return (
     <>
       <LinkButton href={destination}>
-        Go to {app.newName}
+        Go to {newName}
         <ArrowRightIcon data-icon="inline-end" className={nudgeRight} />
       </LinkButton>
       <LinkButton

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { ClockIcon } from "lucide-react"
-import { notFound, redirect } from "next/navigation"
+import { notFound } from "next/navigation"
 
 import { SleepingActions } from "@/components/fallback/actions/fallback-actions"
 import { DetailRow } from "@/components/fallback/detail-row"
@@ -9,13 +9,7 @@ import {
   getSleepingDraft,
 } from "@/components/fallback/fallback-content"
 import { FallbackView } from "@/components/fallback/fallback-view"
-import { getMovedApp } from "@/config/moved-apps"
-import {
-  formatAppName,
-  isValidAppSlug,
-  toDisplayPath,
-  toUrlPath,
-} from "@/lib/apps"
+import { formatAppName, isValidAppSlug, toDisplayPath } from "@/lib/apps"
 
 export async function generateMetadata({
   params,
@@ -31,11 +25,6 @@ export default async function SleepingPage({
 }: PageProps<"/[app]/[[...path]]">) {
   const { app, path } = await params
   if (!isValidAppSlug(app)) notFound()
-
-  // A moved app hit through the sleeping URL: send it to the right page.
-  if (getMovedApp(app)) {
-    redirect(`/moved/${app.toLowerCase()}${toUrlPath(path)}`)
-  }
 
   const appName = formatAppName(app)
   const displayPath = toDisplayPath(path)

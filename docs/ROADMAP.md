@@ -15,8 +15,8 @@ previous version of the app is in git history (commit `103ce0a`).
 
 - [x] Shared `FallbackView` shell; copy per state in `fallback-content.ts`
 - [x] `/<app>/<path…>` sleeping page with request-access email
-- [x] `/moved/<app>/<path…>` moved page, registry in `config/moved-apps.ts`
-- [x] Sleeping URL of a moved app redirects to its moved page
+- [x] `/moved/<app>/<path…>` moved page; details come from the redirect
+      rule's query string, checked against `MOVED_ALLOWED_DOMAINS`
 - [x] Per-page titles
 
 ## Phase 3 — Error states and hardening ✅

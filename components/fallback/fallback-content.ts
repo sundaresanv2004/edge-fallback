@@ -1,4 +1,3 @@
-import type { MovedApp } from "@/config/moved-apps"
 import type { MailDraft } from "@/lib/mailto"
 
 export interface FallbackContent {
@@ -55,7 +54,10 @@ export function getSleepingDraft(appName: string, path?: string): MailDraft {
   }
 }
 
-export function getMovedContent(app: MovedApp): FallbackContent {
+export function getMovedContent(app: {
+  name: string
+  newName: string
+}): FallbackContent {
   return {
     status: "Moved",
     watermark: "MOVED",

@@ -15,11 +15,29 @@ happened.
 
 - `<app>` must be a valid slug (`a-z`, `0-9`, `-`); anything else is a 404.
   `moved` is reserved.
-- A sleeping URL for an app listed in `config/moved-apps.ts` redirects to its
-  moved page.
-- The moved page only shows apps in `config/moved-apps.ts`; unknown slugs are a 404. The destination is `newUrl` + the original path, so deep links survive.
-  The new URL is never read from the request — that would let anyone use this
-  site to send visitors to an arbitrary address.
+
+### Moved pages
+
+The redirect rule carries the details in the query string; nothing about
+moved apps is stored in the repo:
+
+```
+/moved/<app>/<path…>?to=<host>&name=<New name>&from=<Old name>
+```
+
+| Param  | Required | Example                | Default                     |
+| ------ | -------- | ---------------------- | --------------------------- |
+| `to`   | yes      | `learning.example.com` | —                           |
+| `name` | no       | `Learning`             | First label of `to`, titled |
+| `from` | no       | `StructSense`          | `<app>` slug, titled        |
+
+- `to` must be https and its host must be in `MOVED_ALLOWED_DOMAINS` (or a
+  subdomain of one). Anything else is a 404, so the site can't be used to
+  send visitors to arbitrary addresses.
+- `name` / `from` accept letters, numbers, spaces and `.&'-` (max 40 chars);
+  invalid values fall back to the default.
+- The destination is the `to` origin + the original path, so deep links
+  survive. Logic lives in `lib/moved.ts` (server-only).
 
 ## Folder structure
 
@@ -46,9 +64,9 @@ components/
       email-button.tsx           "use client" — builds mailto on click
 config/
   site.ts                        Name, URLs, author, contact
-  moved-apps.ts                  Registry of moved apps
 lib/
   apps.ts                        Slug validation, display names, paths
+  moved.ts                       Parses and allowlist-checks moved links
   fonts.ts, mailto.ts, utils.ts
 public/images/                   Profile picture, app icon
 docs/                            This file, design, roadmap
@@ -99,14 +117,16 @@ so it never appears in the served HTML.
   allowed; the site has no user input or data to protect with nonces.
 - `next.config.ts` sets HSTS, frame, referrer, permissions and
   `X-Robots-Tag: noindex` headers.
+- Environment variables are documented in `.env.example`.
 - `metadataBase` comes from `NEXT_PUBLIC_SITE_URL`, then Vercel's production
   URL, then `http://localhost:3000`.
 
 ## How traffic arrives
 
 - **Moved:** a Cloudflare redirect rule on the old domain sends
-  `old.domain/*` → `fallback/moved/<app>/${1}` (302 during a notice period),
-  later replaced by a direct 301 to the new domain.
+  `old.domain/*` → `fallback/moved/<app>/${1}?to=<new host>&name=<New name>`
+  (302 during a notice period, "Preserve query string" off), later replaced by
+  a direct 301 to the new domain.
 - **Sleeping:** a Cloudflare Worker on the app's domain proxies to the app and,
   when the origin fails, serves `fallback/<app>/<path>` with a 503
   status and a `Retry-After` header, without changing the URL. Until the Worker exists, a Cloudflare
@@ -115,5 +135,7 @@ so it never appears in the served HTML.
 ## Trying it locally
 
 - Sleeping: any slug works, e.g. `/test-app/dashboard`
-- Moved: `/moved/slides` (or `/slides`, which redirects there)
+- Moved: `/moved/slides/deck?to=learning.example.com&name=Learning`
+  (needs `MOVED_ALLOWED_DOMAINS=example.com` in `.env.local`; see
+  `.env.example`)
 - Not found: `/moved/unknown` or `/bad.slug`

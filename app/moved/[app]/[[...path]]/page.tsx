@@ -6,38 +6,43 @@ import { MovedActions } from "@/components/fallback/actions/fallback-actions"
 import { DetailRow } from "@/components/fallback/detail-row"
 import { getMovedContent } from "@/components/fallback/fallback-content"
 import { FallbackView } from "@/components/fallback/fallback-view"
-import { getMovedApp } from "@/config/moved-apps"
-import { toUrlPath } from "@/lib/apps"
+import { isValidAppSlug } from "@/lib/apps"
+import { resolveMove } from "@/lib/moved"
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/moved/[app]/[[...path]]">): Promise<Metadata> {
-  const { app } = await params
-  const moved = getMovedApp(app)
-  if (!moved) notFound()
-  return { title: `${moved.name} has moved to ${moved.newName}` }
+type Props = PageProps<"/moved/[app]/[[...path]]">
+
+async function getMove({ params, searchParams }: Props) {
+  const { app, path } = await params
+  const move = isValidAppSlug(app)
+    ? resolveMove(app, path, await searchParams)
+    : undefined
+  if (!move) notFound()
+  return move
 }
 
-/** `/moved/<app>/<path>` — the app has a new address. */
-export default async function MovedPage({
-  params,
-}: PageProps<"/moved/[app]/[[...path]]">) {
-  const { app, path } = await params
-  const moved = getMovedApp(app)
-  if (!moved) notFound()
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const move = await getMove(props)
+  return { title: `${move.name} has moved to ${move.newName}` }
+}
 
-  const destination = new URL(toUrlPath(path), moved.newUrl).toString()
-  const display = destination.replace(/^https?:\/\//, "").replace(/\/$/, "")
+/**
+ * `/moved/<app>/<path>?to=<host>&name=<New name>&from=<Old name>`
+ * The app has a new address; `to` must be in MOVED_ALLOWED_DOMAINS.
+ */
+export default async function MovedPage(props: Props) {
+  const move = await getMove(props)
 
   return (
     <FallbackView
-      content={getMovedContent(moved)}
+      content={getMovedContent(move)}
       detail={
         <DetailRow icon={LinkIcon} label="New address">
-          {display}
+          {move.display}
         </DetailRow>
       }
-      actions={<MovedActions app={moved} destination={destination} />}
+      actions={
+        <MovedActions newName={move.newName} destination={move.destination} />
+      }
     />
   )
 }

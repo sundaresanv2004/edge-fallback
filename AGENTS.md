@@ -48,9 +48,14 @@ Run `typecheck`, `lint` and `build` before calling work done.
 - **Icons:** `lucide-react` only, with `data-icon` inside buttons.
 - **Styling:** semantic tokens only, `gap-*` not `space-*`, `size-*` for
   squares, `cn()` for conditional classes. Dark theme only.
-- **Config:** names, URLs and contact details come from `config/site.ts`;
-  moved apps from `config/moved-apps.ts`. Never hard-code the contact email in
-  markup — use `lib/mailto.ts`. Never take a redirect target from the request.
+- **Config:** names, URLs and contact details come from `config/site.ts`.
+  Never hard-code the contact email in markup — use `lib/mailto.ts`.
+- **Public repo:** never commit app names, domains or other deployment
+  details. They belong in Cloudflare rules or environment variables
+  (documented in `.env.example`).
+- **Redirect targets:** a URL taken from the request must pass the
+  `MOVED_ALLOWED_DOMAINS` check in `lib/moved.ts`. Never link to an
+  unchecked URL.
 - **SEO:** the site is intentionally not indexed (`robots.ts` disallows all,
   metadata sets `noindex`). Keep it that way.
 - **Docs:** when you finish a roadmap item or change the structure, update
